@@ -622,19 +622,19 @@ footer.site-footer a:hover{ text-decoration:underline; }
 .wait{ border:1.5px dashed var(--stone); border-radius:14px; padding:34px; text-align:center; font-family:var(--font-display); font-weight:700; font-size:24px; }
 .block .wait{ color:var(--ink-soft); }
 
-.refs{ background:var(--card); border-radius:14px; box-shadow:var(--shadow); }
-.refs summary{ list-style:none; cursor:pointer; padding:18px 26px; font-family:var(--font-display); font-weight:700; font-size:22px; display:flex; justify-content:space-between; align-items:center; border-radius:14px; }
+.refs summary{ list-style:none; cursor:pointer; padding:8px 0; font-family:var(--font-display); font-weight:700; font-size:22px; display:flex; align-items:center; gap:14px; }
 .refs summary::-webkit-details-marker{ display:none; }
-.refs summary::after{ content:""; width:10px; height:10px; border:solid var(--amber); border-width:0 2.6px 2.6px 0; transform:translateY(-3px) rotate(45deg); }
-.refs[open] summary::after{ transform:translateY(3px) rotate(225deg); }
-.refs summary:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
-.refs ul{ margin:0; padding:0 26px 14px; list-style:none; font-size:14.5px; line-height:1.75; }
+.refs summary::before{ content:""; width:9px; height:9px; margin-left:2px; flex:none; border:solid currentColor; border-width:0 2.4px 2.4px 0; transform:rotate(-45deg); transition:transform .2s ease; }
+.refs[open] summary::before{ transform:translateY(-2px) rotate(45deg); }
+.refs summary:focus-visible{ outline:2px solid var(--amber); outline-offset:4px; border-radius:4px; }
+.refs ul{ margin:10px 0 0; padding:0 0 0 25px; list-style:none; font-size:14.5px; line-height:1.75; }
 .refs li{ padding:12px 0 12px 28px; text-indent:-28px; border-top:1px solid var(--stone-line); overflow-wrap:anywhere; }
 .refs a{ color:var(--amber-dark); }
 
 @media (max-width:760px){
   .intro{ padding:28px 0 16px; }
   .intro .wrap, .bg-grid, .soft-grid, .soft-grid.two{ grid-template-columns:1fr; gap:22px; }
+  .intro .tags{ display:none; } /* 手機版不放吊牌，避免被當成按鈕 */
   .block{ padding:28px 0; }
   .question p{ font-size:22px; }
 }
