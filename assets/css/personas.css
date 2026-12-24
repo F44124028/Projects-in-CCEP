@@ -1,0 +1,65 @@
+/* 專題二：人物誌（只有 project-2.html 使用） */
+.persona-head{ font-size:26px; font-weight:700; line-height:1.4; margin-bottom:20px; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 16px; }
+.persona-head small{ font-size:19px; font-weight:400; color:var(--coffee-800); }
+
+.personas{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px 24px; align-items:start; }
+.persona, .persona-panel{ --tone:var(--amber); --tint:var(--clay-tint); --text:var(--amber-dark); }
+.persona.rose, .persona-panel.rose{ --tone:var(--clay-soft); --tint:var(--rose-tint); --text:var(--rose-text); }
+.persona.sage, .persona-panel.sage{ --tone:var(--clay); --tint:var(--sage-tint); --text:var(--sage-text); }
+
+.persona-photo{ background:var(--card); border:3px solid var(--tone); border-radius:18px; padding:11px; }
+.persona-photo img{ width:100%; aspect-ratio:1/1.08; object-fit:cover; border-radius:9px; filter:saturate(.82) sepia(.1); }
+.persona .persona-name{ margin:14px 0 2px; font-family:var(--font-display); font-weight:700; font-size:21px; line-height:1.4; color:var(--text); }
+.persona h4{ font-size:25px; font-weight:700; line-height:1.4; margin-bottom:14px; }
+.persona-btn{ font:500 15px/1.6 var(--font-body); color:var(--text); background:var(--tint); border:0; border-radius:10px; padding:9px 16px; min-height:44px; cursor:pointer; display:inline-flex; align-items:center; gap:12px; }
+.persona-btn::after{ content:""; width:7px; height:7px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg); transition:transform .2s ease; }
+.persona-btn[aria-expanded="true"]::after{ transform:translateY(2px) rotate(-135deg); }
+.persona-btn:hover{ box-shadow:inset 0 0 0 1.5px var(--tone); }
+
+.persona-panel{ grid-column:1/-1; order:1; display:grid; gap:28px; background:var(--card); border-radius:18px; box-shadow:var(--shadow); padding:30px; scroll-margin-top:84px; }
+.persona-panel[hidden]{ display:none; }
+.persona-side{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:32px; align-items:center; background:var(--tint); border-radius:14px; padding:22px 28px; }
+.block .persona-who{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0; color:var(--text); }
+.persona-who strong{ font-family:var(--font-display); font-size:26px; line-height:1.4; margin-right:4px; }
+.persona-panel .pill{ background:var(--card); color:var(--text); }
+.persona-panel blockquote{ margin:0; padding-left:.5em; color:var(--text); font-family:var(--font-display); font-weight:700; font-size:22px; line-height:1.6; text-indent:-.5em; }
+.persona-panel h5{ font-family:var(--font-display); font-size:21px; font-weight:700; line-height:1.4; margin:24px 0 8px; }
+.persona-two{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.persona-two h5{ margin-top:0; }
+.persona-two ul{ margin:0; padding-left:19px; line-height:1.75; }
+.persona-things, .persona-steps{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; font-size:15px; line-height:1.65; }
+.persona-things strong, .persona-steps strong{ display:block; font-family:var(--font-display); font-size:18px; line-height:1.45; }
+.persona-things .icon{ width:56px; height:56px; margin-bottom:8px; }
+.persona-things .icon svg{ width:46px; }
+.persona-steps li{ position:relative; padding-top:24px; }
+.persona-steps li::before{ content:""; position:absolute; left:0; top:5px; width:13px; height:13px; border-radius:50%; background:var(--dot); z-index:1; }
+.persona-steps li:not(:last-child)::after{ content:""; position:absolute; left:13px; right:-18px; top:10.5px; height:2px; background:var(--stone); }
+.persona-steps li:nth-child(1){ --dot:var(--amber); } .persona-steps li:nth-child(1) strong{ color:var(--amber-dark); }
+.persona-steps li:nth-child(2){ --dot:var(--clay-soft); } .persona-steps li:nth-child(2) strong{ color:var(--rose-text); }
+.persona-steps li:nth-child(3){ --dot:var(--clay); } .persona-steps li:nth-child(3) strong{ color:var(--sage-text); }
+.block .persona-note{ margin:26px 0 0; font-size:13.5px; line-height:1.75; color:var(--ink-soft); }
+
+.persona-panel blockquote br{ display:none; }
+.persona-panel blockquote{ text-wrap:balance; word-break:keep-all; } /* 只在標點後換行 */
+
+@media (max-width:900px){
+  .persona-side{ grid-template-columns:1fr; gap:12px; }
+}
+@media (max-width:760px){
+  .personas{ grid-template-columns:1fr; gap:18px; }
+  .persona:not(:first-child){ margin-top:18px; }
+  .persona-panel{ order:0; padding:22px 20px; } /* 手機版：內容直接接在那個人的卡片下面 */
+  .persona-btn{ width:100%; justify-content:space-between; }
+  .persona-two, .persona-things, .persona-steps{ grid-template-columns:1fr; }
+  .persona-things li{ display:grid; grid-template-columns:56px 1fr; gap:14px; align-items:start; }
+  .persona-things .icon{ margin:0; }
+  .persona-things br, .persona-steps br{ display:none; }
+  .persona-things div, .persona-steps li{ text-wrap:pretty; }
+  .persona-side{ padding:18px 18px 20px; }
+  .persona-panel blockquote{ font-size:20px; }
+  .persona-panel blockquote br{ display:inline; }
+  .persona-steps{ gap:0; }
+  .persona-steps li{ padding:0 0 16px 28px; }
+  .persona-steps li:last-child{ padding-bottom:0; }
+  .persona-steps li:not(:last-child)::after{ left:5.5px; right:auto; top:18px; bottom:-5px; width:2px; height:auto; }
+}
